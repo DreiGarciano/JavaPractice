@@ -1,0 +1,100 @@
+
+double[] scores = new double[4];
+    
+double[][] classScores = { 
+        {85, 90, 88, 92},
+        {78, 84, 90, 86},
+        {92, 95, 89, 94}
+    };
+
+
+public double calculateTotal(double[] scores) {
+        double total = 0;
+        
+        for(int i = 0; i < scores.length; i++) {
+            total += scores[i];
+        }
+        return total;
+    }
+    
+    public double calculateAverage(double[] scores) {
+        double total = calculateTotal(scores);
+        
+        double average = total / scores.length;
+        
+        return average;
+    }
+    
+    public double calculateAverage(
+            double score1,
+            double score2,
+            double score3,
+            double score4
+            ){
+        return score1 + score2 + score3 +score4 / 4;
+    }
+    
+    public double findHighest(double[] scores) {
+        double highest = scores[0];
+        
+        for(int i = 0; i < scores.length; i++) {
+            if(scores[i] > highest) {
+                highest = scores[i];
+            }
+        }
+        return highest;
+    }
+    
+    public double findLowest(double[] scores) {
+        double lowest = scores[0];
+        
+        for(int i = 1; i < scores.length; i++) {
+            if (scores[i] < lowest) {
+                lowest = scores[i];
+            }
+        }
+        return lowest;
+    }
+
+        private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {      // calculate btn i2,,                                   
+        
+        double javaScore = Double.parseDouble(txtJava.getText());
+        double databaseScore = Double.parseDouble(txtDatabase.getText());
+        double networkingScore = Double.parseDouble(txtNetworking.getText());
+        double mathScore = Double.parseDouble(txtMath.getText());
+        
+        scores[0] = javaScore;
+        scores[1] = databaseScore;
+        scores[2] = networkingScore;
+        scores[3] = mathScore;
+        
+        double total = calculateTotal(scores);
+        double average = calculateAverage(scores);
+        double highest = findHighest(scores);
+        double lowest = findLowest(scores);
+        
+        txtTotal.setText(String.valueOf(total));
+        txtAverage.setText(String.format("%.2f", average));
+        txtHighest.setText(String.valueOf(highest));
+        txtLowest.setText(String.valueOf(lowest));
+        
+        if(average >= 75) {
+            txtResult.setText("Passed");
+        }
+        else {
+            txtResult.setText("Failed");
+        }
+               
+    }
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {        // clear btn (kunin mo lang ung laman wag buong struct)                                 
+        txtJava.setText("0")  ;
+        txtDatabase.setText("0")  ;
+        txtNetworking.setText("0")  ;
+        txtMath.setText("0")  ;
+        txtTotal.setText("0")  ;
+        txtAverage.setText("0")  ;
+        txtHighest.setText("0")  ;
+        txtLowest.setText("0")  ;
+        txtResult.setText("0")  ;
+    }      
